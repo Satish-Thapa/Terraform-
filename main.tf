@@ -1,6 +1,7 @@
 resource "aws_s3_bucket" "test-bucket" {
-  bucket = "my-bucket"
+  bucket = var.s3_name
 }
+
 
 resource "aws_instance" "app_server" {
   ami           = "ami-12345678"
@@ -12,7 +13,7 @@ resource "aws_instance" "app_server" {
 }
 
 data "aws_s3_bucket" "test" {
-  bucket = "my-bucket"
+  bucket =  var.s3_name
 }
 
 output "bucket_id" {
