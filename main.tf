@@ -16,6 +16,3 @@ data "aws_s3_bucket" "test" {
   bucket =  var.s3_name
 }
 
-output "bucket_id" {
-  value = data.aws_s3_bucket.test.id
-}
